@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>卓智奇｜產品經理 / 專案經理</title>
-<meta name="description" content="卓智奇的個人履歷網站，6年以上產品與專案管理經驗，專注博弈娛樂平台0-1產品開發。">
+<meta name="description" content="卓智奇的個人履歷網站，6年以上產品與專案管理經驗，專注娛樂平台0-1產品開發。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -175,6 +175,58 @@
   }
   .btn-light:hover{transform:translateY(-2px);}
 
+  /* PORTFOLIO */
+  .portfolio-toolbar{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line);
+  }
+  .portfolio-toolbar p{font-size:13.5px;color:var(--ink-mute);}
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;
+    border:1px solid var(--ink);border-radius:999px;padding:10px 20px;transition:background .2s,color .2s;
+    white-space:nowrap;
+  }
+  .btn-outline:hover{background:var(--ink);color:var(--bg);}
+  .ic-download{
+    width:13px;height:13px;display:inline-block;position:relative;flex-shrink:0;
+  }
+  .ic-download::before{
+    content:'';position:absolute;left:50%;top:0;width:1.5px;height:9px;background:currentColor;transform:translateX(-50%);
+  }
+  .ic-download::after{
+    content:'';position:absolute;left:50%;bottom:0;width:9px;height:1.5px;background:currentColor;transform:translateX(-50%);
+  }
+  .portfolio-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .pf-card{
+    display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
+    transition:border-color .2s,transform .2s;
+  }
+  .pf-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .pf-img{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);}
+  .pf-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+  .pf-cap{padding:12px 14px;}
+  .pf-tag{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--accent-deep);
+    background:var(--accent-soft);border-radius:5px;padding:2px 8px;margin-bottom:6px;
+  }
+  .pf-cap p{font-size:13px;color:var(--ink);font-weight:500;}
+  @media (max-width:760px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.portfolio-grid{grid-template-columns:1fr;}}
+
+  /* CERTS */
+  .certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .cert-card{display:block;}
+  .cert-img{
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
+    transition:border-color .2s,transform .2s;
+  }
+  .cert-card:hover .cert-img{border-color:var(--accent);transform:translateY(-3px);}
+  .cert-img img{width:100%;display:block;}
+  .cert-name{font-size:13px;color:var(--ink-soft);margin-top:10px;text-align:center;}
+  @media (max-width:760px){.certs-grid{grid-template-columns:1fr;}}
+
   /* CONTACT */
   footer{border-top:1px solid var(--line);padding:64px 0 48px;}
   .contact-title{font-family:var(--serif);font-size:32px;font-weight:500;margin-bottom:16px;max-width:480px;}
@@ -208,6 +260,8 @@
     <div class="nav-links">
       <a href="#summary">摘要</a>
       <a href="#experience">經歷</a>
+      <a href="#portfolio">作品集</a>
+      <a href="#certs">證照</a>
       <a href="#skills">技能</a>
       <a href="#contact">聯絡</a>
     </div>
@@ -221,7 +275,7 @@
     <h1 class="name">卓智奇</h1>
     <p class="title-line">產品經理 ／ 專案經理　·　<strong>6 年以上</strong>產品與專案管理經驗</p>
     <p class="hero-summary">
-      專注博弈娛樂平台之產品開發與跨部門協作，曾主導綜合娛樂平台、交易風控平台、互動遊戲等多項專案從 0 到 1 落地。擅長競品分析、PRD 撰寫與第三方供應商整合，並具備商品企劃、大型活動統籌之跨領域執行力。
+      專注娛樂平台之產品開發與跨部門協作，曾主導綜合娛樂平台、交易風控平台、互動遊戲等多項專案從 0 到 1 落地。擅長競品分析、PRD 撰寫與第三方供應商整合，並具備商品企劃、大型活動統籌之跨領域執行力。
     </p>
     <div class="hero-meta">
       <span><i class="dot"></i>台北市</span>
@@ -271,34 +325,42 @@
         <div class="exp-role">PRODUCT / PROJECT MANAGER</div>
         <div class="exp-company">博悅網路科技有限公司</div>
         <div class="exp-tag">產品經理 ／ 專案經理　·　Feb 2022 – 現在</div>
-        <p class="exp-desc">負責博弈娛樂平台之產品規劃與跨部門專案管理，主導多項產品從 0 到 1 開發，並統籌第三方供應商整合、平台維運優化與商務合作提案。</p>
+        <p class="exp-desc">負責娛樂平台之產品規劃與跨部門專案管理，主導多項產品從 0 到 1 開發，並統籌第三方供應商整合、平台維運優化與商務合作提案。</p>
 
         <div class="proj">
           <div class="proj-title">綜合娛樂平台 0-1 開發</div>
           <ul>
             <li>競品拆解與用戶需求訪談，定義產品差異化策略與功能優先順序</li>
-            <li>撰寫完整 PRD 並主持跨部門會議，同步對接 10+ 家第三方供應商</li>
+            <li>撰寫完整 PRD 並主持跨部門會議，同步對接 10+ 家第三方供應商，將平均供應商整合週期由 1 個月壓縮至 2 週</li>
             <li>建立優惠模組與多語系架構，上線後持續監控留存率與活躍度</li>
           </ul>
         </div>
         <div class="proj">
-          <div class="proj-title">交易風控平台從 0 到 1 建置</div>
+          <div class="proj-title">遊戲產品 0-1 開發</div>
+          <ul>
+            <li>主導設計「小飛機」、「彩票」、「棋牌」等多款遊戲，強化平台用戶黏著度</li>
+            <li>主導介面流程設計與抽獎演算法規劃，確保公平性與用戶體驗（包括賠率設計）</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-title">交易風控平台從 0 到 1 開發</div>
           <ul>
             <li>需求定義與資金流程規劃，設計交易額度與異常行為偵測規則</li>
             <li>協調測試團隊執行壓力測試與驗收，上線後持續優化風控參數</li>
           </ul>
         </div>
         <div class="proj">
-          <div class="proj-title">娛樂互動產品開發</div>
+          <div class="proj-title">跨產業產品經驗（滑雪教練預約平台）</div>
           <ul>
-            <li>主導「小飛機」、「Lottery」等互動遊戲之玩法規劃與抽獎演算法設計</li>
+            <li>將娛樂平台累積的 0-1 產品方法論延伸應用至旅遊服務領域，研究赴日滑雪旅客需求與競品服務模式</li>
+            <li>規劃教練媒合機制、課程預約與金流串接流程，完成多語系介面與後台管理規劃</li>
           </ul>
         </div>
         <div class="proj">
-          <div class="proj-title">平台維運與跨產業拓展</div>
+          <div class="proj-title">平台維運與異常處理</div>
           <ul>
-            <li>統籌超過 40 台平台上線維運，建立異常處理與客戶回報 SOP</li>
-            <li>主導滑雪教練媒合預約平台開發，驗證產品方法論跨產業複製可行性</li>
+            <li>統籌超過 40 台平台落地上線與日常維運，涵蓋功能導入、版本升級與異常排查</li>
+            <li>與技術團隊協作優化 API 串接穩定性，建立客戶回報與任務排程 SOP</li>
           </ul>
         </div>
       </div>
@@ -352,10 +414,102 @@
   </div>
 </section>
 
-<section id="skills">
+<section id="portfolio">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num">03</span>
+      <div>
+        <h2 class="sec-title">作品集</h2>
+        <p class="sec-sub">PRD 規劃、流程圖與產品成果節錄（部分內容已遮蔽處理）</p>
+      </div>
+    </div>
+
+    <div class="portfolio-toolbar reveal">
+      <p>共 11 件作品，涵蓋產品規劃、後台設計、廠商合作與線下活動執行</p>
+      <a href="assets/卓智奇-作品集.pdf" download class="btn-outline">
+        <i class="ic-download"></i>下載完整作品集 PDF
+      </a>
+    </div>
+
+    <div class="portfolio-grid reveal">
+      <a class="pf-card" href="assets/portfolio/pf_1.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_1.jpg" alt="綜合站首頁設計展示" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">綜合娛樂平台</span><p>首頁設計展示</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_2.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_2.jpg" alt="綜合站PRD規劃" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">綜合娛樂平台</span><p>PRD 規劃與後台功能</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_3.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_3.jpg" alt="跑分平台PRD規劃 存提流程" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">交易風控平台</span><p>存提流程規劃</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_4.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_4.jpg" alt="跑分平台PRD規劃 行為泳道圖" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">交易風控平台</span><p>行為泳道圖與角色分工</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_5.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_5.jpg" alt="彩票與小遊戲專案結果" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">遊戲產品</span><p>彩票與小遊戲成果</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_6.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_6.jpg" alt="遊戲結構圖與PRD規劃圖" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">遊戲產品</span><p>功能結構圖與規劃</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_7.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_7.jpg" alt="合作過的三方廠商 Slot類" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">供應商整合</span><p>合作三方廠商｜Slot／真人</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_8.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_8.jpg" alt="合作過的三方廠商 彩票體育類" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">供應商整合</span><p>合作三方廠商｜彩票／體育</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_9.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_9.jpg" alt="跨產業產品 教練預約系統" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">跨產業產品</span><p>教練預約系統｜後台與流程</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_10.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_10.jpg" alt="2021線下開拓動漫祭 參展總召" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">商品企劃</span><p>2021 線下開拓動漫祭｜參展總召</p></div>
+      </a>
+      <a class="pf-card" href="assets/portfolio/pf_11.jpg" target="_blank" rel="noopener">
+        <div class="pf-img"><img src="assets/portfolio/pf_11.jpg" alt="2020 Vtuber線下活動 副召集人" loading="lazy"></div>
+        <div class="pf-cap"><span class="pf-tag">活動企劃</span><p>2020 Vtuber 線下活動｜副召集人</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <h2 class="sec-title">結業證照</h2>
+        <p class="sec-sub">PMP 系列專案管理課程結訓證書</p>
+      </div>
+    </div>
+    <div class="certs-grid reveal">
+      <a class="cert-card" href="assets/certs/pmp-project.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="assets/certs/pmp-project.jpg" alt="PMP專案管理師課程結訓證書" loading="lazy"></div>
+        <p class="cert-name">PMP 專案管理師課程結訓</p>
+      </a>
+      <a class="cert-card" href="assets/certs/pmp-agile.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="assets/certs/pmp-agile.jpg" alt="PMP敏捷專案管理師課程結訓證書" loading="lazy"></div>
+        <p class="cert-name">PMP 敏捷專案管理師課程結訓</p>
+      </a>
+      <a class="cert-card" href="assets/certs/pmp-ba.jpg" target="_blank" rel="noopener">
+        <div class="cert-img"><img src="assets/certs/pmp-ba.jpg" alt="PMP國際商業分析師課程結訓證書" loading="lazy"></div>
+        <p class="cert-name">PMP 國際商業分析師課程結訓</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
       <div>
         <h2 class="sec-title">技能與工具</h2>
       </div>
@@ -394,25 +548,16 @@
       </div>
     </div>
 
-    <div style="height:20px"></div>
-
-    <div class="portfolio-cta reveal">
-      <div>
-        <h3>想看更多產品規劃細節？</h3>
-        <p>PRD 節錄、流程圖與產品成果都收錄在作品集內</p>
-      </div>
-      <a href="#" class="btn-light">查看作品集 ↗</a>
-    </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-num">04</span>
+      <span class="sec-num">06</span>
       <div><h2 class="sec-title">聯絡方式</h2></div>
     </div>
-    <p class="contact-title reveal">期望在博弈／遊戲產業，持續發揮 0-1 產品思維。</p>
+    <p class="contact-title reveal">期望在娛樂／遊戲產業，持續發揮 0-1 產品思維。</p>
 
     <div class="contact-list reveal">
       <div class="contact-row">
