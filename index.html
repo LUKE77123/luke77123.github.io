@@ -204,8 +204,17 @@
     transition:border-color .2s,transform .2s;
   }
   .pf-card:hover{border-color:var(--accent);transform:translateY(-3px);}
-  .pf-img{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);}
-  .pf-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+  .pf-card{cursor:zoom-in;}
+  .pf-img{width:100%;height:200px;overflow:hidden;background:var(--surface-2);display:flex;align-items:center;justify-content:center;}
+  .pf-img img{width:100%;height:100%;object-fit:contain;display:block;}
+  .cert-card{display:block;cursor:zoom-in;}
+  .cert-img{
+    height:260px;display:flex;align-items:center;justify-content:center;
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
+    transition:border-color .2s,transform .2s;
+  }
+  .cert-card:hover .cert-img{border-color:var(--accent);transform:translateY(-3px);}
+  .cert-img img{width:100%;height:100%;object-fit:contain;display:block;}
   .pf-cap{padding:12px 14px;}
   .pf-tag{
     display:inline-block;font-family:var(--mono);font-size:10.5px;color:var(--accent-deep);
@@ -217,13 +226,6 @@
 
   /* CERTS */
   .certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .cert-card{display:block;}
-  .cert-img{
-    border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);
-    transition:border-color .2s,transform .2s;
-  }
-  .cert-card:hover .cert-img{border-color:var(--accent);transform:translateY(-3px);}
-  .cert-img img{width:100%;display:block;}
   .cert-name{font-size:13px;color:var(--ink-soft);margin-top:10px;text-align:center;}
   @media (max-width:760px){.certs-grid{grid-template-columns:1fr;}}
 
@@ -250,6 +252,21 @@
     .reveal{opacity:1;transform:none;transition:none;}
     html{scroll-behavior:auto;}
   }
+
+  /* LIGHTBOX */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(20,19,17,0.92);z-index:200;
+    display:flex;align-items:center;justify-content:center;padding:40px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+  .lightbox-close{
+    position:absolute;top:24px;right:28px;width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,0.1);color:#fff;font-size:18px;border:1px solid rgba(255,255,255,0.2);
+    cursor:pointer;transition:background .2s;
+  }
+  .lightbox-close:hover{background:rgba(255,255,255,0.2);}
 </style>
 </head>
 <body>
@@ -261,7 +278,7 @@
       <a href="#summary">摘要</a>
       <a href="#experience">經歷</a>
       <a href="#portfolio">作品集</a>
-      <a href="#certs">證照</a>
+      <a href="#certs">證書</a>
       <a href="#skills">技能</a>
       <a href="#contact">聯絡</a>
     </div>
@@ -426,8 +443,8 @@
 
     <div class="portfolio-toolbar reveal">
       <p>共 11 件作品，涵蓋產品規劃、後台設計、廠商合作與線下活動執行</p>
-      <a href="assets/卓智奇-作品集.pdf" download class="btn-outline">
-        <i class="ic-download"></i>下載完整作品集 PDF
+      <a href="assets/luke-cho-portfolio.pdf" target="_blank" rel="noopener" class="btn-outline">
+        <i class="ic-download"></i>開啟完整作品集 PDF
       </a>
     </div>
 
@@ -485,7 +502,7 @@
     <div class="sec-head">
       <span class="sec-num">04</span>
       <div>
-        <h2 class="sec-title">結業證照</h2>
+        <h2 class="sec-title">結業證書</h2>
         <p class="sec-sub">PMP 系列專案管理課程結訓證書</p>
       </div>
     </div>
@@ -578,6 +595,11 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="關閉">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <script>
   const els = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
@@ -586,6 +608,34 @@
     });
   },{threshold:0.12});
   els.forEach(el=>io.observe(el));
+
+  // Lightbox for portfolio & certificate images
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    lightboxImg.src = '';
+  }
+
+  document.querySelectorAll('.pf-card, .cert-card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const img = card.querySelector('img');
+      openLightbox(card.getAttribute('href'), img ? img.alt : '');
+    });
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
 </script>
 
 </body>
