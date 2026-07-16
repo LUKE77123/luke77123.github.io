@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卓智奇｜產品經理 / 專案經理</title>
+<meta name="description" content="卓智奇的個人履歷網站，6年以上產品與專案管理經驗，專注博弈娛樂平台0-1產品開發。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FDFCFA;
+    --surface:#F5F4F0;
+    --surface-2:#EFEEE9;
+    --ink:#1A1B1F;
+    --ink-soft:#5B5C63;
+    --ink-mute:#8C8D93;
+    --line:#E5E3DD;
+    --accent:#9C7A4A;
+    --accent-soft:#F1E9DD;
+    --accent-deep:#6E5433;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', -apple-system, sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent-soft);color:var(--accent-deep);}
+
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(253,252,250,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .nav-name{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:0.01em;}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--ink-soft);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--accent-deep);}
+  .nav-cta{
+    font-size:13px;padding:8px 16px;border:1px solid var(--ink);border-radius:999px;
+    transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--bg);}
+  @media (max-width:640px){.nav-links{display:none;}}
+
+  /* HERO */
+  header.hero{padding:88px 0 64px;border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--accent-deep);margin-bottom:20px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+  h1.name{
+    font-family:var(--serif);font-weight:500;font-size:clamp(40px,7vw,64px);
+    letter-spacing:-0.01em;line-height:1.05;margin-bottom:14px;
+  }
+  .title-line{
+    font-size:19px;color:var(--ink-soft);margin-bottom:28px;font-weight:400;
+  }
+  .title-line strong{color:var(--ink);font-weight:500;}
+  .hero-summary{
+    font-size:16px;color:var(--ink-soft);max-width:620px;margin-bottom:36px;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:var(--ink-soft);}
+  .hero-meta span{display:flex;align-items:center;gap:7px;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+  /* STATS */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-top:48px;border-radius:10px;overflow:hidden;
+  }
+  .stat{background:var(--bg);padding:22px 18px;}
+  .stat b{
+    display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--accent-deep);margin-bottom:4px;
+  }
+  .stat span{font-size:12.5px;color:var(--ink-mute);}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* SECTION HEADS */
+  section{padding:72px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:44px;}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);}
+  h2.sec-title{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-0.01em;}
+  .sec-sub{font-size:14px;color:var(--ink-mute);margin-top:6px;}
+
+  /* SUMMARY QUOTE */
+  .summary-block{
+    border-top:1px solid var(--line);
+  }
+  .summary-block blockquote{
+    font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:400;line-height:1.55;
+    color:var(--ink);max-width:720px;
+  }
+  .summary-block blockquote .accent{color:var(--accent-deep);font-style:italic;}
+
+  /* EXPERIENCE TIMELINE */
+  .exp-item{
+    display:grid;grid-template-columns:110px 1px 1fr;gap:0;position:relative;
+  }
+  .exp-rail{
+    position:relative;display:flex;justify-content:center;
+  }
+  .exp-rail::before{
+    content:'';position:absolute;top:6px;bottom:-40px;width:1px;background:var(--line);
+  }
+  .exp-item:last-child .exp-rail::before{display:none;}
+  .exp-dot{
+    width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);
+    margin-top:6px;flex-shrink:0;z-index:2;
+  }
+  .exp-period{
+    font-family:var(--mono);font-size:12px;color:var(--ink-mute);padding-top:5px;padding-right:16px;
+  }
+  .exp-body{padding:0 0 48px 28px;}
+  .exp-role{font-size:12px;color:var(--accent-deep);font-family:var(--mono);letter-spacing:0.05em;margin-bottom:6px;}
+  .exp-company{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:4px;}
+  .exp-tag{font-size:12.5px;color:var(--ink-mute);margin-bottom:16px;}
+  .exp-desc{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;max-width:560px;}
+
+  .proj{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:12px;
+  }
+  .proj-title{font-size:14.5px;font-weight:600;margin-bottom:8px;color:var(--ink);}
+  .proj ul{list-style:none;}
+  .proj li{
+    font-size:13.5px;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:6px;line-height:1.6;
+  }
+  .proj li::before{content:'—';position:absolute;left:0;color:var(--accent);}
+  .proj li:last-child{margin-bottom:0;}
+
+  @media (max-width:640px){
+    .exp-item{grid-template-columns:0 1px 1fr;}
+    .exp-period{display:none;}
+    .exp-body{padding-left:20px;}
+  }
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .skill-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;
+  }
+  .skill-card h3{font-size:13px;font-family:var(--mono);color:var(--accent-deep);margin-bottom:12px;letter-spacing:0.03em;}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .skill-tag{
+    font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;
+    padding:5px 10px;color:var(--ink-soft);
+  }
+  @media (max-width:720px){.skills-grid{grid-template-columns:1fr;}}
+
+  /* PORTFOLIO NOTE */
+  .portfolio-cta{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    background:var(--ink);color:var(--bg);border-radius:14px;padding:32px 36px;flex-wrap:wrap;
+  }
+  .portfolio-cta h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:6px;}
+  .portfolio-cta p{font-size:13.5px;color:#C9C7C0;}
+  .btn-light{
+    background:var(--bg);color:var(--ink);padding:11px 22px;border-radius:999px;font-size:13.5px;
+    font-weight:500;white-space:nowrap;transition:transform .2s;
+  }
+  .btn-light:hover{transform:translateY(-2px);}
+
+  /* CONTACT */
+  footer{border-top:1px solid var(--line);padding:64px 0 48px;}
+  .contact-title{font-family:var(--serif);font-size:32px;font-weight:500;margin-bottom:16px;max-width:480px;}
+  .contact-list{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+  .contact-row{
+    display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .contact-row:last-child{border-bottom:1px solid var(--line);}
+  .contact-label{color:var(--ink-mute);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;}
+  .contact-value{font-weight:500;}
+  .contact-value a{border-bottom:1px solid var(--line);transition:border-color .2s,color .2s;}
+  .contact-value a:hover{border-color:var(--accent-deep);color:var(--accent-deep);}
+  .foot-note{margin-top:40px;font-size:12.5px;color:var(--ink-mute);text-align:center;}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">卓智奇</div>
+    <div class="nav-links">
+      <a href="#summary">摘要</a>
+      <a href="#experience">經歷</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">聯絡</a>
+    </div>
+    <a href="#contact" class="nav-cta">聯絡我</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Product / Project Manager</div>
+    <h1 class="name">卓智奇</h1>
+    <p class="title-line">產品經理 ／ 專案經理　·　<strong>6 年以上</strong>產品與專案管理經驗</p>
+    <p class="hero-summary">
+      專注博弈娛樂平台之產品開發與跨部門協作，曾主導綜合娛樂平台、交易風控平台、互動遊戲等多項專案從 0 到 1 落地。擅長競品分析、PRD 撰寫與第三方供應商整合，並具備商品企劃、大型活動統籌之跨領域執行力。
+    </p>
+    <div class="hero-meta">
+      <span><i class="dot"></i>台北市</span>
+      <span><i class="dot"></i>choachi777@gmail.com</span>
+      <span><i class="dot"></i>+886 911 023 214</span>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>6+</b><span>年產品管理經驗</span></div>
+      <div class="stat"><b>40+</b><span>件專案規劃與執行</span></div>
+      <div class="stat"><b>10+</b><span>異業合作專案執行</span></div>
+      <div class="stat"><b>3</b><span>個 0-1 平台完整建置</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="summary-block" id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2 class="sec-title">關於我</h2>
+      </div>
+    </div>
+    <blockquote class="reveal">
+      我相信好的產品，是把<span class="accent">複雜的需求</span>整理成<span class="accent">清楚的路線圖</span>，
+      再用溝通與執行把它變成看得見的成果——這是我在每個 0 到 1 專案裡，
+      一路帶著團隊走過競品分析、PRD 撰寫、跨部門協作到上線優化的方式。
+    </blockquote>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2 class="sec-title">經歷</h2>
+        <p class="sec-sub">依時間排序，展現從活動企劃到產品經理的完整軌跡</p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2022<br>— 現在</div>
+      <div class="exp-rail"><div class="exp-dot"></div></div>
+      <div class="exp-body">
+        <div class="exp-role">PRODUCT / PROJECT MANAGER</div>
+        <div class="exp-company">博悅網路科技有限公司</div>
+        <div class="exp-tag">產品經理 ／ 專案經理　·　Feb 2022 – 現在</div>
+        <p class="exp-desc">負責博弈娛樂平台之產品規劃與跨部門專案管理，主導多項產品從 0 到 1 開發，並統籌第三方供應商整合、平台維運優化與商務合作提案。</p>
+
+        <div class="proj">
+          <div class="proj-title">綜合娛樂平台 0-1 開發</div>
+          <ul>
+            <li>競品拆解與用戶需求訪談，定義產品差異化策略與功能優先順序</li>
+            <li>撰寫完整 PRD 並主持跨部門會議，同步對接 10+ 家第三方供應商</li>
+            <li>建立優惠模組與多語系架構，上線後持續監控留存率與活躍度</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-title">交易風控平台從 0 到 1 建置</div>
+          <ul>
+            <li>需求定義與資金流程規劃，設計交易額度與異常行為偵測規則</li>
+            <li>協調測試團隊執行壓力測試與驗收，上線後持續優化風控參數</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-title">娛樂互動產品開發</div>
+          <ul>
+            <li>主導「小飛機」、「Lottery」等互動遊戲之玩法規劃與抽獎演算法設計</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-title">平台維運與跨產業拓展</div>
+          <ul>
+            <li>統籌超過 40 台平台上線維運，建立異常處理與客戶回報 SOP</li>
+            <li>主導滑雪教練媒合預約平台開發，驗證產品方法論跨產業複製可行性</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2019<br>— 2021</div>
+      <div class="exp-rail"><div class="exp-dot"></div></div>
+      <div class="exp-body">
+        <div class="exp-role">PRODUCT PLANNER</div>
+        <div class="exp-company">魔競娛樂股份有限公司</div>
+        <div class="exp-tag">商品企劃人員　·　2019/7 – 2021/12（2年6個月）</div>
+        <p class="exp-desc">負責商品線年度規劃與異業合作專案執行，主導超過 30 件商品開發案與多場大型線下活動。</p>
+
+        <div class="proj">
+          <div class="proj-title">年度商品專案規劃與績效管理</div>
+          <ul>
+            <li>2020、2021 年度專案達成率分別為 80％、75％，兩年間營業額達兩千萬元</li>
+            <li>主導超過 30 件商品開發專案，涵蓋壓克力、紙製、布類等多元品類</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-title">異業合作與活動總召</div>
+          <ul>
+            <li>對接台灣大哥大、英雄聯盟、Vtuber 等多元客戶合作案</li>
+            <li>擔任 Vtuber 懶貓貓線下活動規劃總召，統籌產品與銷售策略</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">2018<br>— 2019</div>
+      <div class="exp-rail"><div class="exp-dot"></div></div>
+      <div class="exp-body">
+        <div class="exp-role">ACTIVITY PLANNER</div>
+        <div class="exp-company">金剛網絡有限公司</div>
+        <div class="exp-tag">活動企劃人員　·　2018/3 – 2019/6（1年4個月）</div>
+        <p class="exp-desc">負責線上娛樂平台活動規劃與執行，主導多檔異業合作專案與電競社群活動。</p>
+
+        <div class="proj">
+          <div class="proj-title">線上活動規劃與異業合作</div>
+          <ul>
+            <li>DAU 因活動持續執行半年成長 38％（18,600 → 30,000）</li>
+            <li>對接 Garena、全家便利商店、網易電競等品牌合作案</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2 class="sec-title">技能與工具</h2>
+      </div>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h3>PRODUCT / 產品管理</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">0-1 產品開發</span>
+          <span class="skill-tag">PRD 撰寫</span>
+          <span class="skill-tag">競品分析</span>
+          <span class="skill-tag">風控邏輯設計</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>PROJECT / 專案管理</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">跨部門協作</span>
+          <span class="skill-tag">時程規劃</span>
+          <span class="skill-tag">供應商整合</span>
+          <span class="skill-tag">SOP 建立</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>TOOLS / 工具</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">PMP</span>
+          <span class="skill-tag">Axure</span>
+          <span class="skill-tag">Monday</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+
+    <div class="portfolio-cta reveal">
+      <div>
+        <h3>想看更多產品規劃細節？</h3>
+        <p>PRD 節錄、流程圖與產品成果都收錄在作品集內</p>
+      </div>
+      <a href="#" class="btn-light">查看作品集 ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div><h2 class="sec-title">聯絡方式</h2></div>
+    </div>
+    <p class="contact-title reveal">期望在博弈／遊戲產業，持續發揮 0-1 產品思維。</p>
+
+    <div class="contact-list reveal">
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:choachi777@gmail.com">choachi777@gmail.com</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+886 911 023 214</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">台北市</span>
+      </div>
+    </div>
+
+    <p class="foot-note">© 2026 卓智奇．本網站僅供求職用途</p>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
